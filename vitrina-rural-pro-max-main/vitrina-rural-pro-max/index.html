@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Café Origen: Experiencias y productos de café de especialidad. Catálogo interactivo y reservas." />
+  <title>Café Origen | Experiencias de Café</title>
+  
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <a href="#inicio" class="brand">
+        <span class="brand__mark">CO</span>
+        <div>
+          <strong>Café Origen</strong>
+          <small>Del grano a la taza</small>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="mainNav">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Menú & Productos</a>
+        <a href="#estadisticas">Nosotros</a>
+        <a href="#agenda">Eventos</a>
+        <a href="#contacto">Reservas</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero" id="inicio">
+        <div class="hero__content">
+          <span class="badge">Bienvenido a Café Origen</span>
+          <h1>Descubre el sabor auténtico del café de especialidad</h1>
+          <p>
+            Desde la finca hasta tu taza. Explora nuestra selección de granos, métodos de extracción y experiencias únicas en un ambiente acogedor.
+          </p>
+          <div class="hero__actions">
+            <a href="#catalogo" class="btn btn--primary">Ver Menú</a>
+            <a href="#contacto" class="btn btn--ghost">Reservar Mesa</a>
+          </div>
+          <ul class="hero__features">
+            <li>Granos de origen único</li>
+            <li>Baristas certificados</li>
+            <li>Ambiente rústico y moderno</li>
+          </ul>
+        </div>
+        <div class="hero__visual">
+          <div class="hero-card glass">
+            <h2>Resumen Rápido</h2>
+            <div class="hero-stats">
+              <article>
+                <!-- data-counter para animación -->
+                <strong id="statProducts" data-counter="15">0</strong>
+                <span>Productos</span>
+              </article>
+              <article>
+                <strong id="statCategories" data-counter="4">0</strong>
+                <span>Categorías</span>
+              </article>
+              <article>
+                <strong id="statEvents" data-counter="3">0</strong>
+                <span>Eventos</span>
+              </article>
+            </div>
+            <p>
+              Explora nuestra variedad de cafés, postres artesanales y talleres de catación.
+            </p>
+          </div>
+          <!-- Imagen de hero (asegúrate de tener la imagen o usar este placeholder) -->
+          <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=600&q=80" alt="Taza de café artesanal" class="hero__image" loading="lazy" />
+        </div>
+      </section>
+
+      <!-- Catálogo Section -->
+      <section class="section" id="catalogo">
+        <div class="section__header">
+          <div>
+            <span class="eyebrow">Nuestra Carta</span>
+            <h2>Explora nuestros productos</h2>
+            <p>Usa el buscador y los filtros para encontrar tu bebida favorita, bocadito o grano de café.</p>
+          </div>
+          <div class="search-panel glass">
+            <label for="searchInput" class="visually-hidden">Buscar productos</label>
+            <input type="search" id="searchInput" placeholder="Buscar café, postre, bocadito..." />
+            <!-- El select se llena dinámicamente con JS -->
+            <select id="categoryFilter" aria-label="Filtrar por categoría">
+              <option value="all">Todas las categorías</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Chips de filtro -->
+        <div class="chips" id="chipContainer"></div>
+        
+        <!-- Grid de tarjetas -->
+        <div class="cards-grid" id="cardsGrid"></div>
+        
+        <!-- Estado vacío -->
+        <p class="empty-state hidden" id="emptyState">No se encontraron productos con esos criterios.</p>
+      </section>
+
+      <!-- Estadísticas / Nosotros -->
+      <section class="section section--accent" id="estadisticas">
+        <div class="section__header">
+          <div>
+            <span class="eyebrow">Nuestro Impacto</span>
+            <h2>Compromiso con la calidad</h2>
+            <p>Datos que reflejan nuestro esfuerzo por traer lo mejor del campo a la ciudad.</p>
+          </div>
+        </div>
+        <div class="metrics-grid">
+          <article class="metric glass">
+            <span>Finca Sociedades</span>
+            <strong data-counter="15">0</strong>
+            <p>Alianzas directas con agricultores locales.</p>
+          </article>
+          <article class="metric glass">
+            <span>Variedades de Grano</span>
+            <strong data-counter="12">0</strong>
+            <p>Desde Bourbon hasta Geisha.</p>
+          </article>
+          <article class="metric glass">
+            <span>Clientes Satisfechos</span>
+            <strong data-counter="850">0</strong>
+            <p>Personas que han vivido la experiencia Origen.</p>
+          </article>
+          <article class="metric glass">
+            <span>Calidad</span>
+            <strong>100%</strong>
+            <p>Compromiso con la extracción perfecta.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Agenda Section -->
+      <section class="section" id="agenda">
+        <div class="section__header">
+          <div>
+            <span class="eyebrow">Próximos Eventos</span>
+            <h2>Agenda del Café</h2>
+            <p>Participa en nuestras catas, talleres y noches de jazz.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <article class="timeline__item">
+            <span class="timeline__date">20 Jun</span>
+            <div>
+              <h3>Cata de Origen: Huila</h3>
+              <p>Descubre los perfiles de notas a caramelo y cítricos de nuestra región Huila.</p>
+            </div>
+          </article>
+          <article class="timeline__item">
+            <span class="timeline__date">25 Jun</span>
+            <div>
+              <h3>Taller: V60 en Casa</h3>
+              <p>Aprende las técnicas de extracción manual para preparar café de especialidad en tu hogar.</p>
+            </div>
+          </article>
+          <article class="timeline__item">
+            <span class="timeline__date">02 Jul</span>
+            <div>
+              <h3>Noche de Jazz y Café</h3>
+              <p>Música en vivo y selección especial de postres para acompañar tu tarde.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contacto Section -->
+      <section class="section contact-section" id="contacto">
+        <div class="contact-layout">
+          <div>
+            <span class="eyebrow">Reservas y Contacto</span>
+            <h2>¿Listo para probarlo?</h2>
+            <p>
+              Reserva tu mesa, consulta sobre pedidos especiales o sugiérenos mejoras para nuestro espacio.
+            </p>
+            <ul class="contact-points">
+              <li>Validación en tiempo real.</li>
+              <li>Confirmación inmediata.</li>
+              <li>Atención personalizada.</li>
+            </ul>
+          </div>
+          <form class="contact-form glass" id="contactForm" novalidate>
+            <div class="form-row">
+              <label for="name">Nombre completo</label>
+              <input type="text" id="name" name="name" placeholder="Tu nombre" />
+              <small class="error" id="errorName"></small>
+            </div>
+            <div class="form-row">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" name="email" placeholder="nombre@correo.com" />
+              <small class="error" id="errorEmail"></small>
+            </div>
+            <div class="form-row two-columns">
+              <div>
+                <label for="phone">Teléfono</label>
+                <input type="tel" id="phone" name="phone" placeholder="3001234567" />
+                <small class="error" id="errorPhone"></small>
+              </div>
+              <div>
+                <label for="interest">Interés</label>
+                <select id="interest" name="interest">
+                  <option value="">Selecciona una opción</option>
+                  <option value="reserva">Reserva de Mesa</option>
+                  <option value="pedido">Pedido a Domicilio</option>
+                  <option value="taller">Inscripción a Taller</option>
+                  <option value="otro">Otro</option>
+                </select>
+                <small class="error" id="errorInterest"></small>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="message">Mensaje</label>
+              <textarea id="message" name="message" rows="4" placeholder="Cuéntanos detalles (fecha, número de personas, etc.)"></textarea>
+              <small class="error" id="errorMessage"></small>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full">Enviar Solicitud</button>
+            <p class="form-success hidden" id="formSuccess">¡Solicitud enviada! Te contactaremos pronto.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <strong>Café Origen</strong>
+        <p>Experiencias de café de especialidad.</p>
+      </div>
+      <div>
+        <span>Desarrollado por</span>
+        <p>Portafolio Estudiantil</p>
+      </div>
+      <div>
+        <span>Contacto</span>
+        <p>info@cafeorigen.com · +57 300 123 4567</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <dialog class="modal" id="detailModal">
+    <button class="modal__close" id="closeModal" aria-label="Cerrar">×</button>
+    <div class="modal__content" id="modalContent"></div>
+  </dialog>
+
+  <!-- Script Principal -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
